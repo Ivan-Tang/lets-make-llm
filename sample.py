@@ -16,7 +16,7 @@ model.to(device)
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-i", "--input", default=torch.zeros((1, 1), dtype=torch.long))
-parser.add_argument("-n", "--max_new_tokens", default=100)
+parser.add_argument("-n", "--max_new_tokens", type=int, default=100)
 args = parser.parse_args()
 
 y = decode(model.generate(args.input, min(1000, args.max_new_tokens))[0].tolist())
