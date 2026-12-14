@@ -28,9 +28,8 @@ def get_batch(split):
 model = Bigram(vocab_size)
 epochs = 100
 optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
-
+best_val_loss = float('inf')
 for epoch in range(epochs):
-    best_val_loss = float('inf')
     xtrain, ytrain = get_batch('train')
     logits, train_loss = model(xtrain, ytrain)
     optimizer.zero_grad(set_to_none=True)
