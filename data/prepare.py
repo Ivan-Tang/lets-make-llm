@@ -11,7 +11,7 @@ VOCAB_SIZE = len(chars)
 stoi = {ch:i for i, ch in enumerate(chars)}
 itos = {i:ch for i, ch in enumerate(chars)}
 
-meta = {'vocab_size': VOCAB_SIZE, 'itos': itos, 'stoi': stoi}
+meta = {'vocab_size': VOCAB_SIZE, 'stoi': stoi, itos': itos}
 with open('meta.pkl', 'wb') as f:
     pickle.dump(meta, f)
 
