@@ -40,7 +40,7 @@ for epoch in range(epochs):
     logits, val_loss = model(xval, yval)
     if val_loss < best_val_loss:
         best_val_loss = val_loss
-        torch.save(model.state_dict(), "best_mode.pth")
+        torch.save(model.state_dict(), "best_model.pth")
     print(f"epoch: {epoch}, train_loss: {train_loss.item()}, val_loss: {val_loss.item()}")
 
 
