@@ -30,9 +30,13 @@ epochs = 100
 optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
 
 for epoch in range(epochs):
-    xb, yb = get_batch('train')
-    logits, loss = model(xb, yb)
+    xtrain, ytrain = get_batch('train')
+    logits, train_loss = model(xtrain, ytrain)
     optimizer.zero_grad(set_to_none=True)
-    loss.backward()
+    train_loss.backward()
     optimizer.step()
-    print(f"epoch: {epoch}, loss: {loss.item()}")
+    xval, yval = get_batch('val')
+    logits, val_loss = model(xval, yval)
+    print(f"epoch: {epoch}, train_loss: {train_loss.item()}, val_loss: {val_loss.item()}")
+
+    
