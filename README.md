@@ -5,7 +5,7 @@ this project is targeted to record how to build gpt/llm on your own step by step
 ## Roadmap
 
 - [x] Preparation of dataset
-- [] Bigram Model
+- [x] Bigram Model
 - [] Train Module
 - [] Sample Module
 - [] Ngram Model
