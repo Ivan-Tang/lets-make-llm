@@ -13,12 +13,6 @@ block_size = 8
 device = "cpu"
 
 # load data
-with open("meta.pkl", "rb") as file:
-    meta = pickle.load(file)
-    vocab_size, itos, stoi = meta["vocab_size"], meta["itos"], meta["stoi"]
-
-V = vocab_size
-
 train_ctx = torch.from_numpy(np.load("data/train_ctx.npy"))
 train_tgt = torch.from_numpy(np.load("data/train_tgt.npy"))
 val_ctx = torch.from_numpy(np.load("data/val_ctx.npy"))
@@ -28,6 +22,7 @@ with open("data/contexts.pkl", mode="rb") as file:
     context = pickle.load(file)
     num_context = context["num_context"]
     unigram_logp = context["unigram_logp"]
+    vocab_size = context["vocab_size"]
 
 
 def eval_ppl(model, ctx, tgt):
@@ -43,7 +38,7 @@ def eval_ppl(model, ctx, tgt):
     return np.exp(nll / tok)
 
 
-model = Ngram(num_context, V, unigram_logp).to(device)
+model = Ngram(num_context, vocab_size, unigram_logp).to(device)
 epochs = 100
 optimizer = torch.optim.SparseAdam(model.parameters(), lr=1e-3)
 best_val_loss = float("inf")
